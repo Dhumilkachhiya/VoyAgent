@@ -1,0 +1,32 @@
+# Dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+bin/
+obj/
+build/
+coverage/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets: only *.example files are committed
+.env
+.env.*
+!.env.example
+
+# Tooling and OS
+.claude/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
+.idea/
