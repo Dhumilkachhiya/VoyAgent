@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* Elevated Editorial Atlas — Design Tokens for VoyAgent */
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  /* Primary terracotta accent */
+  --color-primary: #ce532d;
+  --color-primary-hover: #b54320;
+  --color-primary-light: #fceee8;
+  --color-primary-border: #f3cfc0;
+  --color-primary-soft: #f29674;
+
+  /* Editorial paper & surfaces */
+  --color-bg: #faf8f4;
+  --color-bg-subtle: #f2ede4;
+  --color-surface: #ffffff;
+  --color-surface-warm: #fdfbf7;
+
+  /* Hairline borders */
+  --color-border: #e7e0d5;
+  --color-border-strong: #d6ccc0;
+
+  /* Ink hierarchy */
+  --color-ink: #181411;
+  --color-ink-soft: #3b342e;
+  --color-muted: #73685e;
+  --color-faint: #a89e94;
+  --color-ink-hover: #2c2520;
+
+  /* Semantic status palette */
+  --color-success: #15803d;
+  --color-success-light: #ecfdf3;
+  --color-warning: #b45309;
+  --color-warning-light: #fef7e6;
+  --color-star: #d97706;
+  --color-danger: #c82828;
+  --color-danger-hover: #a91f1f;
+  --color-danger-light: #fef2f2;
+
+  /* Mobile-first type floor and touch size */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --spacing-tap: 2.75rem;
+}
+
+:root {
+  --background: #faf8f4;
+  --foreground: #181411;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial cartographic textures (pure CSS) */
+.bg-atlas-grid {
+  background-image:
+    radial-gradient(rgba(115, 104, 94, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-atlas-dark {
+  background-color: #181411;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(206, 83, 45, 0.22), transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(180, 83, 9, 0.14), transparent 42%),
+    linear-gradient(rgba(250, 248, 244, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 248, 244, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Warm editorial shimmer for skeletons */
+@keyframes atlas-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #efe9df 0%,
+    #f7f3ec 45%,
+    #efe9df 90%
+  );
+  background-size: 200% 100%;
+  animation: atlas-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6ccc0;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8aba0;
+}
+
+/* Native Leaflet overrides for Editorial Atlas */
+.leaflet-container {
+  font-family: var(--font-jakarta), system-ui, sans-serif !important;
+  background: #efeae1 !important;
+}
+
+/* Subtle warm editorial tint for the default Atlas style (OSM tiles, zero API key) */
+.atlas-map-tiles .leaflet-tile-pane {
+  filter: saturate(0.86) sepia(0.14) contrast(0.98) brightness(1.01);
+}
+
+@keyframes pin-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(206, 83, 45, 0.45), 0 4px 12px rgba(24, 20, 17, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(206, 83, 45, 0), 0 4px 12px rgba(24, 20, 17, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(206, 83, 45, 0), 0 4px 12px rgba(24, 20, 17, 0.35);
+  }
+}
+
+.voyagent-pin-pulse {
+  animation: pin-pulse 1.8s ease-out infinite;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  border: 1px solid #e7e0d5 !important;
+  box-shadow: 0 12px 28px -8px rgba(24, 20, 17, 0.22) !important;
+  padding: 2px !important;
+}
+
+.leaflet-popup-content {
+  margin: 10px 14px !important;
+  line-height: 1.45 !important;
+}
+
+.leaflet-popup-tip {
+  background: #ffffff !important;
+  border: 1px solid #e7e0d5 !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #e7e0d5 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(24, 20, 17, 0.08) !important;
+}
+
+.leaflet-control-zoom a {
+  color: #181411 !important;
+  background-color: #ffffff !important;
+  border-bottom-color: #e7e0d5 !important;
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #faf8f4 !important;
+  color: #ce532d !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-shimmer, .voyagent-pin-pulse {
+    animation: none;
+  }
+}
+
+/* In the base layer so a component's own focus style (e.g. a rounded ring) can replace it. */
+@layer base {
+  :where(button, a, summary, select, input, textarea):focus-visible {
+    outline: 3px solid #99502c;
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select {
+    font-size: 16px;
+  }
+
+  header button, header a, header summary, [aria-label="Trip sections"] button {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+
+.safe-footer { padding-bottom: max(0.875rem, env(safe-area-inset-bottom)); }
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Room for the mobile bottom nav so it never covers the last content */
+@utility pb-nav {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  @media (min-width: 64rem) {
+    padding-bottom: 6rem;
+  }
+}
