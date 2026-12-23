@@ -1,5 +1,5 @@
 import { env } from "../config/env.js";
-import generateToken,{ getAuthCookieOptions } from "../utils/generateToken.js";
+import generateToken, { getAuthCookieOptions } from "../utils/generateToken.js";
 import { signupService, loginService } from "../services/auth.service.js";
 import { recordEvent, referrerHost } from "../services/telemetry.service.js";
 

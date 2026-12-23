@@ -4,7 +4,7 @@ import { env } from "../config/env.js";
 
 const PLAN_TIMEOUT_MS = 120_000;
 
-export class PlannerUnavailableError extends Error {}
+export class PlannerUnavailableError extends Error { }
 
 const describe = (error) => error.response?.status ?? error.code ?? error.message;
 const unavailable = (error) =>

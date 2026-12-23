@@ -72,8 +72,10 @@ export function mapPoints(plan, day) {
   stops.forEach((stop, index) => {
     for (const [hotelIndex, hotel] of (stop.hotels ?? []).entries()) {
       if (!hasPoint(hotel.coordinates)) continue;
-      points.push({ key: `hotel-${index}-${hotelIndex}`, kind: "hotel", title: hotel.name,
-        detail: `${formatMoney(hotel.price_per_night, hotel.currency ?? currency)} / night`, ...hotel.coordinates });
+      points.push({
+        key: `hotel-${index}-${hotelIndex}`, kind: "hotel", title: hotel.name,
+        detail: `${formatMoney(hotel.price_per_night, hotel.currency ?? currency)} / night`, ...hotel.coordinates
+      });
     }
   });
   for (const itineraryDay of plan?.itinerary ?? []) {
@@ -219,7 +221,7 @@ function daysBetween(fromIso, toIso) {
   const to = dayParts(toIso);
   return Math.round(
     (Date.UTC(to.year, to.month - 1, to.day) - Date.UTC(from.year, from.month - 1, from.day)) /
-      86_400_000
+    86_400_000
   );
 }
 
